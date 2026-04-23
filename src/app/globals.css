@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #eef6f8;
+  --color-surface: #f5fbff;
+  --color-card: #e8f0f7;
+  --color-ink: #15233b;
+  --color-ink-soft: #4e5f7a;
+  --color-accent: #007a7a;
+  --color-accent-2: #2d5ed7;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(95% 80% at 96% 2%, rgba(45, 94, 215, 0.2) 0%, rgba(45, 94, 215, 0) 60%),
+    radial-gradient(80% 55% at 2% 8%, rgba(0, 122, 122, 0.18) 0%, rgba(0, 122, 122, 0) 62%),
+    linear-gradient(160deg, #eff8fb 0%, #f8f6fc 44%, #f3fbff 100%),
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-manrope), "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+}
+
+.hero-wrap::after {
+  content: "";
+  position: absolute;
+  right: -8rem;
+  top: -7rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  background: conic-gradient(from 210deg, rgba(45, 94, 215, 0.24), rgba(0, 122, 122, 0.18), rgba(45, 94, 215, 0.16));
+  filter: blur(24px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-wrap::before {
+  content: "";
+  position: absolute;
+  left: -8rem;
+  bottom: -10rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(0, 122, 122, 0.2) 0%, rgba(0, 122, 122, 0) 70%);
+  filter: blur(16px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.6s ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise 0.7s ease-out both;
+  animation-delay: 120ms;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition-property: opacity, transform;
+  transition-duration: 680ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+a,
+button,
+article {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 768px) {
+  .hero-wrap::before,
+  .hero-wrap::after {
+    width: 15rem;
+    height: 15rem;
+  }
+
+  .hero-wrap::after {
+    right: -5rem;
+  }
+
+  .hero-wrap::before {
+    left: -4.5rem;
+    bottom: -7rem;
+  }
+}
